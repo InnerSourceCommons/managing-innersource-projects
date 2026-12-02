@@ -51,7 +51,7 @@ npm test and npm run start executed in scripts/gqm_gen
 ```
 
 ```text
-deps.test asserts the manifest declares the agreed latest versions (@types/node ^26.6.11, tsx ^4.23.15, overrides glob 15.0.0, minimatch 11.0.10; the five already-latest packages fixed by the registry read of 2026-12-01: commonmark ^0.31.2, @types/commonmark ^0.27.10, nyc ^18.0.0, typescript ^7.0.2, js-yaml ^5.5.0) and passes; all compiled test files execute; npm run start exits 0 and after it git diff --exit-code on measuring/use_gqm.md shows the published diagram unchanged. Completion obligation, host-run on the candidate, not in the permanent suite: one live npm outdated in scripts/gqm_gen with empty output, operator and timestamp recorded
+deps.test asserts the manifest declares the agreed latest versions (@types/node ^26.6.11, tsx ^4.23.15, overrides glob 15.0.0, minimatch 11.0.10; the five already-latest packages fixed by the registry read of 2026-12-01: commonmark ^0.31.2, @types/commonmark ^0.27.10, nyc ^18.0.0, typescript ^7.0.2, js-yaml ^5.5.0) and passes; all compiled test files execute; npm run start exits 0 and after it git diff --exit-code on measuring/use_gqm.md shows the published diagram unchanged. Completion obligation, host-run on the candidate, not in the permanent suite, scope restated because npm outdated reports direct declarations only and cannot see override pins: one live npm outdated in scripts/gqm_gen with empty output PLUS one live npm view <pkg> version for each of the nine declared packages and override pins matching the declared versions, each with operator and timestamp
 ```
 
 ```text

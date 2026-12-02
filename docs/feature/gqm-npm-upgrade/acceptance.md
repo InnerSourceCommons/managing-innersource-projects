@@ -163,11 +163,11 @@ A maintainer asks the registry which declared packages are out of date.
 ```
 
 ```text
-The registry answers that none of the declared packages is out of date.
+The registry answers that none of the declared packages is out of date, and names for each declared package and pinned override the same version the project declares.
 ```
 
 ```text
-The maintainer cannot learn from this delivery's tests whether a newer version was published after the agreed versions were chosen; the agreed versions were the newest published when they were read, and a later release is invisible to them.
+The maintainer knows the declared versions were the newest the registry published at the moment it was read for this delivery, with the reader and the time of that read recorded; no later run of the permanent suite will tell the maintainer when a newer release has made them stale.
 ```
 
 ##### Disposition
@@ -175,10 +175,10 @@ The maintainer cannot learn from this delivery's tests whether a newer version w
 NotTested
 
 ```text
-The answer exists only in the live registry, so observing it needs a network query whose result changes with every new release. The oracle must stay deterministic and offline, and the declared verification command queries no registry, so no declared locator observes it.
+The answer exists only in the live registry, so a permanent test would need a network query whose result changes with every new release, while this oracle stays deterministic and offline and the declared verification command queries no registry. The check is therefore not absent but placed outside the permanent suite, as the host-run completion obligation published in architecture.md ### S1: one live outdated check with empty output plus one live registry read per declared package and pinned override, with operator and timestamp recorded. The host has discharged it on the final candidate.
 ```
 
-design owner of the gqm\-npm\-upgrade verification command
+host running the completion obligation published in architecture\.md \#\#\# S1
 
 ## Expectations
 
