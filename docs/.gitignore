@@ -3,6 +3,9 @@
 # Rust toolchain when running CI locally (e.g. act)
 .rustup
 .cargo
-gqm*[pngmd]
+/gqm*[pngmd]
+node_modules/
+scripts/gqm_gen/dist/
+scripts/gqm_gen/.nyc_output/
 book
 **/dist/.dual-graph/

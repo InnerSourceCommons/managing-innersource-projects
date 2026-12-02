@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Public examination probe for the gqm_gen generator.
+# Runs every npm/node command inside the Lima VM `local-dev` (never on the
+# Mac host) against a throwaway copy of the committed candidate.
+set -euo pipefail
+
+VM=local-dev
+VMROOT='~/gqm-examine'
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+vm_strict() {
+  set +e
+  limactl shell "$VM" -- bash -lc "$1" 2>&1 | grep -v LIMA_CIDATA
+  local rc=${PIPESTATUS[0]}
+  set -e
+  return "$rc"
+}
+
+ensure_synced() {
+  if ! vm_strict "test -d $VMROOT/repo/.git" >/dev/null 2>&1; then
+    sync_candidate
+  fi
+}
+
+sync_candidate() {
+  (cd "$REPO_ROOT" && COPYFILE_DISABLE=1 tar czf - \
+      --exclude node_modules --exclude .cargo --exclude .rustup \
+      --exclude book --exclude dist . 2>/dev/null) \
+    | limactl shell "$VM" -- bash -c \
+      "rm -rf $VMROOT/repo && mkdir -p $VMROOT/repo && tar xzf - -C $VMROOT/repo 2>/dev/null" 2>/dev/null
+  # Examine judges the committed candidate: reset the copy to HEAD exactly.
+  vm_strict "cd $VMROOT/repo && git reset --hard HEAD -q && git clean -fdq"
+  echo "synced candidate $(cd "$REPO_ROOT" && git rev-parse HEAD) into $VM:$VMROOT/repo"
+}
+
+ensure_installed() {
+  vm_strict "cd $VMROOT/repo/scripts/gqm_gen && { test -d node_modules || npm install; }" >/dev/null
+}
+
+sub="${1:-help}"; shift || true
+case "$sub" in
+  sync)
+    sync_candidate
+    ;;
+  install)
+    ensure_synced
+    vm_strict "cd $VMROOT/repo/scripts/gqm_gen && rm -rf node_modules && npm install"
+    ;;
+  test)
+    ensure_synced; ensure_installed
+    vm_strict "cd $VMROOT/repo && npm --prefix scripts/gqm_gen test"
+    ;;
+  start)
+    ensure_synced; ensure_installed
+    vm_strict "cd $VMROOT/repo && npm --prefix scripts/gqm_gen run start && git diff --exit-code -- measuring/use_gqm.md && echo 'published diagram unchanged after start'"
+    ;;
+  diagram)
+    ensure_synced
+    vm_strict "cat $VMROOT/repo/measuring/use_gqm.md"
+    ;;
+  outdated)
+    ensure_synced; ensure_installed
+    vm_strict "cd $VMROOT/repo/scripts/gqm_gen && npm outdated && echo 'npm outdated: nothing outdated'"
+    ;;
+  view)
+    [ $# -ge 1 ] || { echo "usage: examine-gqm view <package>" >&2; exit 2; }
+    vm_strict "npm view '$1' version"
+    ;;
+  generate)
+    # generate <dir>: run the generator against a caller-supplied source tree
+    # holding goals/ questions/ metrics/; prints the generated diagram.
+    [ $# -ge 1 ] && [ -d "$1" ] || { echo "usage: examine-gqm generate <dir with goals/ questions/ metrics/>" >&2; exit 2; }
+    ensure_synced; ensure_installed
+    tar -C "$1" -czf - . 2>/dev/null \
+      | limactl shell "$VM" -- bash -c \
+        "rm -rf $VMROOT/gen-src && mkdir -p $VMROOT/gen-src && tar xzf - -C $VMROOT/gen-src 2>/dev/null" 2>/dev/null
+    vm_strict "cd $VMROOT/repo/scripts/gqm_gen && npm_config_markDownFilePath=\$HOME/gqm-examine/gen-src npm_config_outputPath=\$HOME/gqm-examine/gen-out.md npm run start >/dev/null && cat \$HOME/gqm-examine/gen-out.md"
+    ;;
+  *)
+    cat <<'USAGE'
+usage: examine-gqm <subcommand>
+  sync                 copy the committed candidate into the local-dev VM
+  install              clean npm install in the VM copy
+  test                 run the package test suite
+  start                run npm run start, then verify the published diagram is unchanged
+  diagram              print the published measuring/use_gqm.md from the candidate
+  outdated             run npm outdated in the candidate
+  view <package>       print the registry-latest version of a package
+  generate <dir>       run the generator against a supplied goals/questions/metrics tree
+USAGE
+    ;;
+esac

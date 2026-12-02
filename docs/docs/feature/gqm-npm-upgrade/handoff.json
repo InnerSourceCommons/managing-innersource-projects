@@ -1,0 +1,311 @@
+{
+"acceptance": {
+"S1": [
+{
+"covers": [
+"P1"
+],
+"disposition": {
+"kind": "Tested",
+"still_passes_if": "F21",
+"test": "scripts/gqm_gen/deps.test.ts :: every package the project declares names its agreed current version"
+},
+"expected": "F19",
+"stimulus": "F18",
+"user_result": "F20"
+},
+{
+"covers": [
+"P1"
+],
+"disposition": {
+"kind": "Tested",
+"still_passes_if": "F24",
+"test": "scripts/gqm_gen/deps.test.ts :: the recorded install agrees with every version the project declares"
+},
+"expected": "F22",
+"stimulus": "F18",
+"user_result": "F23"
+},
+{
+"covers": [
+"P1"
+],
+"disposition": {
+"kind": "Tested",
+"still_passes_if": "F44",
+"test": "scripts/gqm_gen/deps.test.ts :: the published diagram page matches the recorded goals, questions and metrics"
+},
+"expected": "F42",
+"stimulus": "F25",
+"user_result": "F43"
+},
+{
+"covers": [
+"P1"
+],
+"disposition": {
+"kind": "Tested",
+"still_passes_if": "F32",
+"test": "scripts/gqm_gen/deps.test.ts :: a goal added to the sources appears in the regenerated diagram"
+},
+"expected": "F30",
+"stimulus": "F29",
+"user_result": "F31"
+},
+{
+"covers": [
+"P1"
+],
+"disposition": {
+"kind": "Tested",
+"still_passes_if": "F47",
+"test": "declared verification command: install, the package tests, the generator start script, then the unchanged-page check on the published diagram"
+},
+"expected": "F45",
+"stimulus": "F33",
+"user_result": "F46"
+},
+{
+"covers": [
+"P1"
+],
+"disposition": {
+"kind": "NotTested",
+"owner": "host running the completion obligation published in architecture.md ### S1",
+"reason": "F55"
+},
+"expected": "F53",
+"stimulus": "F37",
+"user_result": "F54"
+}
+]
+},
+"counters": {
+"E": 5,
+"F": 64,
+"P": 1,
+"S": 1
+},
+"design": {
+"paradigm": "functional",
+"slices": {
+"S1": {
+"oracle": "scripts/gqm_gen/deps.test.ts",
+"public_oracle": {
+"expected": "F48",
+"falsifier": "F7",
+"promises": [
+"P1"
+],
+"stimulus": "F5"
+},
+"targets": [
+{
+"change": "Extend",
+"path": "scripts/gqm_gen/package.json"
+},
+{
+"change": "Extend",
+"path": "scripts/gqm_gen/package-lock.json"
+},
+{
+"change": "Extend",
+"path": ".gitignore"
+}
+],
+"verification": [
+"npm --prefix scripts/gqm_gen install && npm --prefix scripts/gqm_gen test && npm --prefix scripts/gqm_gen run start && git diff --exit-code -- measuring/use_gqm.md"
+]
+}
+}
+},
+"examination": {
+"E1": {
+"observations": [
+"F56",
+"F57",
+"F58",
+"F59"
+],
+"verdict": "met"
+},
+"E2": {
+"observations": [
+"F60",
+"F59"
+],
+"verdict": "met"
+},
+"E3": {
+"observations": [
+"F61",
+"F60"
+],
+"verdict": "met"
+},
+"E4": {
+"observations": [
+"F62",
+"F63"
+],
+"verdict": "met"
+},
+"E5": {
+"observations": [
+"F59",
+"F57",
+"F60",
+"F64"
+],
+"verdict": "met"
+}
+},
+"expectations": {
+"rows": [
+{
+"id": "E1",
+"lacuna": "F9",
+"promises": [
+"P1"
+],
+"text": "F8"
+},
+{
+"id": "E2",
+"lacuna": "F11",
+"promises": [
+"P1"
+],
+"text": "F10"
+},
+{
+"id": "E3",
+"lacuna": "F13",
+"promises": [
+"P1"
+],
+"text": "F12"
+},
+{
+"id": "E4",
+"lacuna": "F15",
+"promises": [
+"P1"
+],
+"text": "F14"
+},
+{
+"id": "E5",
+"lacuna": "F17",
+"promises": [
+"P1"
+],
+"text": "F16"
+}
+]
+},
+"facts": {
+"F1": "upgrade all the npm packages to the latest version and make sure npm run start works still.",
+"F10": "A user who runs npm run start in scripts/gqm_gen after the upgrade sees it finish successfully, with no crash, no unresolved-module or version-incompatibility error, and no new warning that asks the user to act.",
+"F11": "A successful finish and a silent console say nothing about what was written: the command can exit cleanly and still leave the diagram empty, truncated or unchanged from an earlier run.",
+"F12": "After that run the GQM diagram page holds a complete Mermaid graph whose goals, questions and metrics still match the goal, question and metric files, with the same nodes and links a reader saw before the upgrade.",
+"F13": "Comparing the generated text with the previous file cannot show that the graph renders correctly in the published book, and an identical file does not prove the generator still reacts to a changed source file rather than reprinting stale output.",
+"F14": "A user who adds or edits a goal, question or metric file and then runs npm run start sees that change appear in the regenerated diagram, so the command still generates the graph from the sources instead of reprinting an older copy.",
+"F15": "The oracle sees one edit of one kind; it does not show which source changes the generator ignores, and a changed diagram does not prove the change was placed correctly for every node and link type.",
+"F16": "A user who starts from a clean checkout can install the upgraded packages and run the generator without editing anything by hand: the recorded dependency list and lock file agree, and the install reports no unmet requirement for the Node version the project already asks for.",
+"F17": "An install on one machine with one Node version and a warm registry cannot show that the same install works offline, on another operating system, or on the Node version used by the published build.",
+"F18": "A maintainer runs the package tests in the generator project.",
+"F19": "The list of packages the project declares, with the version named for each one, equals the agreed current list: nothing is declared at an older version, and no package is declared without an agreed version for it.",
+"F2": "gqm_gen dependencies current with a still-working generator",
+"F20": "The maintainer is told which declared package still names an older version than the one agreed as current, and which declared package has no agreed version at all.",
+"F21": "The declared list names the agreed current versions while the recorded install still pins older ones, so a clean checkout installs the old packages.",
+"F22": "Every version written in the recorded install, at every position it appears, is one the project declares, and every declared package has a recorded install, so a clean checkout receives the agreed current packages.",
+"F23": "The maintainer is told exactly which recorded position holds a version outside the declared range, and how many of the declared packages have no recorded install.",
+"F24": "The declared and recorded versions agree with each other while the registry has since published a newer release, so the project is self-consistent but no longer current.",
+"F25": "A maintainer runs the package tests in the generator project, before the generator writes anything.",
+"F29": "A maintainer adds a second goal to a set of goal, question and metric sources and generates the diagram again.",
+"F3": "All npm packages in scripts/gqm_gen are at their latest published versions and npm run start still generates the GQM diagram",
+"F30": "The new diagram names both goals and differs from the earlier one, so the diagram is built from the sources on every run instead of reprinting an older copy.",
+"F31": "A maintainer who adds or edits a goal sees that goal in the next diagram; if the run reprints an older copy, the maintainer is told that the diagram did not move.",
+"F32": "A run reflects an added file but ignores an edited link inside a file, so a new node appears while a changed link does not.",
+"F33": "A maintainer installs the packages and runs the generator in the generator project, as the declared verification does.",
+"F37": "A maintainer asks the registry which declared packages are out of date.",
+"F4": "Running npm outdated in scripts/gqm_gen reports nothing outdated, and npm run start regenerates measuring/use_gqm.md identically to before the upgrade",
+"F42": "The diagram built from the goal, question and metric files the repository records is the same text, character for character, as the diagram block on the published page readers see today, so the upgraded packages change nothing a reader can see. Only recorded source files take part, so a file left lying in a working copy cannot decide the comparison.",
+"F43": "The maintainer sees whether the upgrade moved any goal, question, metric or link in the diagram readers read, and is pointed at that difference rather than at a stray file nobody published.",
+"F44": "An unrecorded markdown file sits in the source directories: a real run would put it on the page, while this comparison, which reads only recorded files, still passes. The declared verification covers that run by checking the page is unchanged after it.",
+"F45": "The install, the tests and the generator all finish successfully, with no crash, no unresolved module and no version-incompatibility error, and the published diagram page the generator then writes is identical to the one already recorded.",
+"F46": "The maintainer can still generate the GQM diagram with the upgraded packages from a clean install, and readers keep the page they had.",
+"F47": "The generator writes the same page while a test file compiled beside it is never executed, so a dropped observation stays invisible; the design requires every compiled test file to run.",
+"F48": "deps.test asserts the manifest declares the agreed latest versions (@types/node ^26.6.11, tsx ^4.23.15, overrides glob 15.0.0, minimatch 11.0.10; the five already-latest packages fixed by the registry read of 2026-12-01: commonmark ^0.31.2, @types/commonmark ^0.27.10, nyc ^18.0.0, typescript ^7.0.2, js-yaml ^5.5.0) and passes; all compiled test files execute; npm run start exits 0 and after it git diff --exit-code on measuring/use_gqm.md shows the published diagram unchanged. Completion obligation, host-run on the candidate, not in the permanent suite, scope restated because npm outdated reports direct declarations only and cannot see override pins: one live npm outdated in scripts/gqm_gen with empty output PLUS one live npm view <pkg> version for each of the nine declared packages and override pins matching the declared versions, each with operator and timestamp",
+"F49": "The mdBook site build, Vale linting and CI workflow behaviour: the request covers only the scripts/gqm_gen npm packages and the generator still working",
+"F5": "npm test and npm run start executed in scripts/gqm_gen",
+"F50": "Installs on other operating systems or Node versions than the project already uses",
+"F51": "allowScripts install-script grant carried from esbuild@0.28.1 to esbuild@0.28.2: the lock resolves esbuild 0.28.2, the project had already authorized this same package's install script, and the stale pin produced an actionable npm install warning; fsevents@2.3.3 grant unchanged. Decided by the design owner (root); this record is the published authority for the grant (candidate review finding 4).",
+"F52": "The mdBook src is the repo root and the site build copies non-markdown files, so the new docs/feature/gqm-npm-upgrade HTML/JSON delivery records (including runs/craft.S1.json, which carries a local absolute home path) would be published to the public site on the next main deploy. Open for the human: relocate the nwdes feature records outside the published tree, exclude them from the build, or accept publication. Blocks nothing in this delivery; blocks pushing main without a conscious choice (candidate review finding 3).",
+"F53": "The registry answers that none of the declared packages is out of date, and names for each declared package and pinned override the same version the project declares.",
+"F54": "The maintainer knows the declared versions were the newest the registry published at the moment it was read for this delivery, with the reader and the time of that read recorded; no later run of the permanent suite will tell the maintainer when a newer release has made them stale.",
+"F55": "The answer exists only in the live registry, so a permanent test would need a network query whose result changes with every new release, while this oracle stays deterministic and offline and the declared verification command queries no registry. The check is therefore not absent but placed outside the permanent suite, as the host-run completion obligation published in architecture.md ### S1: one live outdated check with empty output plus one live registry read per declared package and pinned override, with operator and timestamp recorded. The host has discharged it on the final candidate.",
+"F56": "npm outdated in /var/tmp/nwex-gqm/scripts/gqm_gen produced exit code 0 and zero bytes of output (outdated-exit=0, outdated-stdout-bytes=0): npm reports no declared package as out of date.",
+"F57": "Declared versions read through the npm CLI (npm pkg get dependencies devDependencies overrides engines): dependencies commonmark ^0.31.2; devDependencies @types/commonmark ^0.27.10, @types/node ^26.6.11, nyc ^18.0.0, tsx ^4.23.15, typescript ^7.0.2; overrides js-yaml ^5.5.0, glob 15.0.0, minimatch 11.0.10. The manifest declares no engines field, so the project states no Node version requirement that an install could report as unmet.",
+"F58": "Live registry read, operator nw-user-examiner, 2026-12-02T01:51:26Z, npm view <pkg> version for each of the nine declared packages: commonmark 0.31.2, @types/commonmark 0.27.10, @types/node 26.6.11, tsx 4.23.15, nyc 18.0.0, typescript 7.0.2, js-yaml 5.5.0, glob 15.0.0, minimatch 11.0.10. Each equals the declared range target or the exact override pin. npm ls js-yaml --all shows js-yaml@5.5.0 under nyc@18.0.0 > @istanbuljs/load-nyc-config@1.1.0, and npm ls glob minimatch --all shows glob@15.0.0 'overridden' and minimatch@11.0.10 'overridden' under nyc, rimraf@6.1.4 and test-exclude@8.0.0, so the three override pins are live in the installed tree and are at registry latest.",
+"F59": "Clean install from the committed lockfile, 2026-12-02T01:49:45Z in /var/tmp/nwex-gqm/scripts/gqm_gen: npm ci exit 0, 'added 149 packages, and audited 150 packages in 941ms', '23 packages are looking for funding', 'found 0 vulnerabilities'. No EBADENGINE, no unmet peer dependency, no deprecation notice asking the user to act. npm ls --depth=0 then reported installed versions equal to the declared ones: @types/commonmark@0.27.10, @types/node@26.6.11, commonmark@0.31.2, nyc@18.0.0, tsx@4.23.15, typescript@7.0.2. No hand edit of any file was needed between extraction, install and generation.",
+"F60": "npm run start in the clean subject exited 0. Its complete output was the npm script banner (tsc && node --experimental-specifier-resolution=node dist/index.js), the generated mermaid graph echoed to stdout, and the final line 'Successfully updated GQM diagram at ../../measuring/use_gqm.md'. No crash, no unresolved-module error, no TypeScript or version-incompatibility error, and no warning asking the user to act.",
+"F61": "Diagram unchanged by the upgraded toolchain: md5 of measuring/use_gqm.md was cefd6eaf57857764ba1844b2332fb503 before npm run start and cefd6eaf57857764ba1844b2332fb503 after, 97 lines, so the regenerated page is byte-identical to the committed published page. Content is a complete graph: one mermaid fence, 17 arrow lines, and a node label, a click link and a legend class entry for every non-template source file (goals 3: find-projects, index, reduce-duplication; questions 4: adoption-trend, index, who-contributes, who-uses; metrics 5: code-contributions, contribution-distance, index, number-of-innersource-repositories, usage-count), with edges such as find-projects.md-->who-uses.md and who-contributes.md-->code-contributions.md.",
+"F62": "Source-change discriminator on an examiner fixture (/var/tmp/nwex-fix, a copy of the subject). Editing the first heading of measuring/goals/find-projects.md from '# **Goal:** Find InnerSource Projects' to '# EXAMINERPROBE Goal Title' and rerunning npm run start gave exit 0 and the regenerated page then contained 'find-projects.md[EXAMINERPROBE Goal Title]' at line 33 and the matching click line 63, so the generator reads the sources rather than reprinting stale output. Deleting measuring/metrics/code-contributions.md and rerunning gave exit 0 and dropped that node from the node list and metrics class list; two edge references to it remained because the question file that links to it was left untouched by the examiner, i.e. a fixture-induced dangling edge, not an observed product defect.",
+"F63": "Package test suite, observed twice. In the plain git-archive copy (no .git) npm test exited 1 with 9 of 10 passing; the single failure, 'the published diagram page matches the recorded goals, questions and metrics' at dist/deps.test.js:156, was 'Command failed: git rev-parse --show-toplevel / fatal: not a git repository', an artifact of the examiner's export, not product behavior. After git init plus git add -A in the same copy, npm test exited 0 with 10 of 10 passing, including 'every package the project declares names its agreed current version', 'the recorded install agrees with every version the project declares', 'the published diagram page matches the recorded goals, questions and metrics' and 'a goal added to the sources appears in the regenerated diagram'. The suite therefore requires a git repository root to run.",
+"F64": "Limits of these captures: one machine and one operating system (NixOS aarch64 VM local-dev), one Node version (v24.22.1, npm 11.19.1) and a warm online registry, so nothing is shown about an offline install, another operating system, or the Node version used by the published build; the manifest declares no engines field at all. The registry comparison holds only for the moment 2026-12-02T01:51:26Z and only for the nine named packages, not for other transitive packages or for a release published afterwards. Nothing was observed about how the mermaid graph renders in the published book. One pre-existing shape note, identical before and after the upgrade: the three index.md pages of goals, questions and metrics all use the node id index.md and that single id is listed in all three legend classes.",
+"F7": "package.json still declares an older version than the agreed latest, or npm run start exits non-zero, or the generated diagram differs",
+"F8": "A user who asks npm in scripts/gqm_gen which declared packages are out of date is told that none are: every dependency and devDependency the project declares resolves to the newest version published on the registry.",
+"F9": "The check sees only the versions published at the moment it runs and only the packages this project declares by name; it cannot see a release published afterwards, a nested or transitive package it does not list, or a package deliberately held back for a reason the user is never shown."
+},
+"product": {
+"decisions": [
+{
+"status": {
+"kind": "Confirmed"
+},
+"text": "F51"
+},
+{
+"status": {
+"kind": "Open",
+"owner": "Product"
+},
+"text": "F52"
+}
+],
+"promises": [
+{
+"id": "P1",
+"kind": "Outcome",
+"text": "F3"
+}
+],
+"scope_out": [
+"F49",
+"F50"
+],
+"slices": [
+{
+"id": "S1",
+"observation": "F4",
+"promises": [
+"P1"
+]
+}
+]
+},
+"request": "F1",
+"schema": "nwdes.handoff",
+"scope": {
+"id": "gqm-npm-upgrade",
+"kind": "Feature"
+},
+"version": 4,
+"work": {
+"size": "S",
+"value": "F2"
+}
+}

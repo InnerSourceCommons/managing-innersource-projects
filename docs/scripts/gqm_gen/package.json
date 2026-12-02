@@ -1,0 +1,33 @@
+{
+    "name": "gqmgen",
+    "version": "1.0.0",
+    "author": "InnerSource Commons <info@innersourcecommons.org>",
+    "main": "dist/index.js",
+    "type": "module",
+    "dependencies": {
+        "commonmark": "^0.31.2"
+    },
+    "scripts": {
+        "build": "tsc",
+        "start": "tsc && node --experimental-specifier-resolution=node dist/index.js",
+        "test": "tsc && node --experimental-specifier-resolution=node --import tsx --test dist/*test.js",
+        "coverage": "nyc npm run test",
+        "coverage-report": "nyc --exclude-after-remap false --reporter=json-summary --report-dir=.nyc_output/nyc-coverage-report npm run test"
+    },
+    "devDependencies": {
+        "@types/commonmark": "^0.27.10",
+        "@types/node": "^26.6.11",
+        "nyc": "^18.0.0",
+        "tsx": "^4.23.15",
+        "typescript": "^7.0.2"
+    },
+    "overrides": {
+        "js-yaml": "^5.5.0",
+        "glob": "15.0.0",
+        "minimatch": "11.0.10"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true,
+        "fsevents@2.3.3": true
+    }
+}
