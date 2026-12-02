@@ -410,6 +410,76 @@ dl.t-detail dd{margin:0;color:var(--ink)}
 
 <h2>Examination</h2>
 
-<p>None.</p>
+<h3>E1</h3>
+
+<p>met</p>
+
+<h4>Observations</h4>
+
+<pre><code>npm outdated in /var/tmp/nwex-gqm/scripts/gqm_gen produced exit code 0 and zero bytes of output (outdated-exit=0, outdated-stdout-bytes=0): npm reports no declared package as out of date.
+</code></pre>
+
+<pre><code>Declared versions read through the npm CLI (npm pkg get dependencies devDependencies overrides engines): dependencies commonmark ^0.31.2; devDependencies @types/commonmark ^0.27.10, @types/node ^26.6.11, nyc ^18.0.0, tsx ^4.23.15, typescript ^7.0.2; overrides js-yaml ^5.5.0, glob 15.0.0, minimatch 11.0.10. The manifest declares no engines field, so the project states no Node version requirement that an install could report as unmet.
+</code></pre>
+
+<pre><code>Live registry read, operator nw-user-examiner, 2026-12-02T01:51:26Z, npm view &lt;pkg&gt; version for each of the nine declared packages: commonmark 0.31.2, @types/commonmark 0.27.10, @types/node 26.6.11, tsx 4.23.15, nyc 18.0.0, typescript 7.0.2, js-yaml 5.5.0, glob 15.0.0, minimatch 11.0.10. Each equals the declared range target or the exact override pin. npm ls js-yaml --all shows js-yaml@5.5.0 under nyc@18.0.0 &gt; @istanbuljs/load-nyc-config@1.1.0, and npm ls glob minimatch --all shows glob@15.0.0 &#x27;overridden&#x27; and minimatch@11.0.10 &#x27;overridden&#x27; under nyc, rimraf@6.1.4 and test-exclude@8.0.0, so the three override pins are live in the installed tree and are at registry latest.
+</code></pre>
+
+<pre><code>Clean install from the committed lockfile, 2026-12-02T01:49:45Z in /var/tmp/nwex-gqm/scripts/gqm_gen: npm ci exit 0, &#x27;added 149 packages, and audited 150 packages in 941ms&#x27;, &#x27;23 packages are looking for funding&#x27;, &#x27;found 0 vulnerabilities&#x27;. No EBADENGINE, no unmet peer dependency, no deprecation notice asking the user to act. npm ls --depth=0 then reported installed versions equal to the declared ones: @types/commonmark@0.27.10, @types/node@26.6.11, commonmark@0.31.2, nyc@18.0.0, tsx@4.23.15, typescript@7.0.2. No hand edit of any file was needed between extraction, install and generation.
+</code></pre>
+
+<h3>E2</h3>
+
+<p>met</p>
+
+<h4>Observations</h4>
+
+<pre><code>npm run start in the clean subject exited 0. Its complete output was the npm script banner (tsc &amp;&amp; node --experimental-specifier-resolution=node dist/index.js), the generated mermaid graph echoed to stdout, and the final line &#x27;Successfully updated GQM diagram at ../../measuring/use_gqm.md&#x27;. No crash, no unresolved-module error, no TypeScript or version-incompatibility error, and no warning asking the user to act.
+</code></pre>
+
+<pre><code>Clean install from the committed lockfile, 2026-12-02T01:49:45Z in /var/tmp/nwex-gqm/scripts/gqm_gen: npm ci exit 0, &#x27;added 149 packages, and audited 150 packages in 941ms&#x27;, &#x27;23 packages are looking for funding&#x27;, &#x27;found 0 vulnerabilities&#x27;. No EBADENGINE, no unmet peer dependency, no deprecation notice asking the user to act. npm ls --depth=0 then reported installed versions equal to the declared ones: @types/commonmark@0.27.10, @types/node@26.6.11, commonmark@0.31.2, nyc@18.0.0, tsx@4.23.15, typescript@7.0.2. No hand edit of any file was needed between extraction, install and generation.
+</code></pre>
+
+<h3>E3</h3>
+
+<p>met</p>
+
+<h4>Observations</h4>
+
+<pre><code>Diagram unchanged by the upgraded toolchain: md5 of measuring/use_gqm.md was cefd6eaf57857764ba1844b2332fb503 before npm run start and cefd6eaf57857764ba1844b2332fb503 after, 97 lines, so the regenerated page is byte-identical to the committed published page. Content is a complete graph: one mermaid fence, 17 arrow lines, and a node label, a click link and a legend class entry for every non-template source file (goals 3: find-projects, index, reduce-duplication; questions 4: adoption-trend, index, who-contributes, who-uses; metrics 5: code-contributions, contribution-distance, index, number-of-innersource-repositories, usage-count), with edges such as find-projects.md--&gt;who-uses.md and who-contributes.md--&gt;code-contributions.md.
+</code></pre>
+
+<pre><code>npm run start in the clean subject exited 0. Its complete output was the npm script banner (tsc &amp;&amp; node --experimental-specifier-resolution=node dist/index.js), the generated mermaid graph echoed to stdout, and the final line &#x27;Successfully updated GQM diagram at ../../measuring/use_gqm.md&#x27;. No crash, no unresolved-module error, no TypeScript or version-incompatibility error, and no warning asking the user to act.
+</code></pre>
+
+<h3>E4</h3>
+
+<p>met</p>
+
+<h4>Observations</h4>
+
+<pre><code>Source-change discriminator on an examiner fixture (/var/tmp/nwex-fix, a copy of the subject). Editing the first heading of measuring/goals/find-projects.md from &#x27;# **Goal:** Find InnerSource Projects&#x27; to &#x27;# EXAMINERPROBE Goal Title&#x27; and rerunning npm run start gave exit 0 and the regenerated page then contained &#x27;find-projects.md[EXAMINERPROBE Goal Title]&#x27; at line 33 and the matching click line 63, so the generator reads the sources rather than reprinting stale output. Deleting measuring/metrics/code-contributions.md and rerunning gave exit 0 and dropped that node from the node list and metrics class list; two edge references to it remained because the question file that links to it was left untouched by the examiner, i.e. a fixture-induced dangling edge, not an observed product defect.
+</code></pre>
+
+<pre><code>Package test suite, observed twice. In the plain git-archive copy (no .git) npm test exited 1 with 9 of 10 passing; the single failure, &#x27;the published diagram page matches the recorded goals, questions and metrics&#x27; at dist/deps.test.js:156, was &#x27;Command failed: git rev-parse --show-toplevel / fatal: not a git repository&#x27;, an artifact of the examiner&#x27;s export, not product behavior. After git init plus git add -A in the same copy, npm test exited 0 with 10 of 10 passing, including &#x27;every package the project declares names its agreed current version&#x27;, &#x27;the recorded install agrees with every version the project declares&#x27;, &#x27;the published diagram page matches the recorded goals, questions and metrics&#x27; and &#x27;a goal added to the sources appears in the regenerated diagram&#x27;. The suite therefore requires a git repository root to run.
+</code></pre>
+
+<h3>E5</h3>
+
+<p>met</p>
+
+<h4>Observations</h4>
+
+<pre><code>Clean install from the committed lockfile, 2026-12-02T01:49:45Z in /var/tmp/nwex-gqm/scripts/gqm_gen: npm ci exit 0, &#x27;added 149 packages, and audited 150 packages in 941ms&#x27;, &#x27;23 packages are looking for funding&#x27;, &#x27;found 0 vulnerabilities&#x27;. No EBADENGINE, no unmet peer dependency, no deprecation notice asking the user to act. npm ls --depth=0 then reported installed versions equal to the declared ones: @types/commonmark@0.27.10, @types/node@26.6.11, commonmark@0.31.2, nyc@18.0.0, tsx@4.23.15, typescript@7.0.2. No hand edit of any file was needed between extraction, install and generation.
+</code></pre>
+
+<pre><code>Declared versions read through the npm CLI (npm pkg get dependencies devDependencies overrides engines): dependencies commonmark ^0.31.2; devDependencies @types/commonmark ^0.27.10, @types/node ^26.6.11, nyc ^18.0.0, tsx ^4.23.15, typescript ^7.0.2; overrides js-yaml ^5.5.0, glob 15.0.0, minimatch 11.0.10. The manifest declares no engines field, so the project states no Node version requirement that an install could report as unmet.
+</code></pre>
+
+<pre><code>npm run start in the clean subject exited 0. Its complete output was the npm script banner (tsc &amp;&amp; node --experimental-specifier-resolution=node dist/index.js), the generated mermaid graph echoed to stdout, and the final line &#x27;Successfully updated GQM diagram at ../../measuring/use_gqm.md&#x27;. No crash, no unresolved-module error, no TypeScript or version-incompatibility error, and no warning asking the user to act.
+</code></pre>
+
+<pre><code>Limits of these captures: one machine and one operating system (NixOS aarch64 VM local-dev), one Node version (v24.22.1, npm 11.19.1) and a warm online registry, so nothing is shown about an offline install, another operating system, or the Node version used by the published build; the manifest declares no engines field at all. The registry comparison holds only for the moment 2026-12-02T01:51:26Z and only for the nine named packages, not for other transitive packages or for a release published afterwards. Nothing was observed about how the mermaid graph renders in the published book. One pre-existing shape note, identical before and after the upgrade: the three index.md pages of goals, questions and metrics all use the node id index.md and that single id is listed in all three legend classes.
+</code></pre>
 
 </body></html>
