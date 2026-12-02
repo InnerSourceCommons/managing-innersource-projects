@@ -1,0 +1,9 @@
+{
+  "commands": [
+    {
+      "name": "gqm",
+      "path": "scripts/examine-gqm"
+    }
+  ],
+  "build": "chmod +x scripts/examine-gqm (the probe is a committed bash script; it syncs the committed candidate into the Lima VM local-dev and runs the gqm_gen npm commands there — npm never runs on the Mac host; outdated and view also query the npm registry)"
+}
